@@ -1,0 +1,30 @@
+# Build output
+build/
+demo/build/
+dist/
+temp/
+*.obj
+*.exe
+*.dll
+*.pdb
+*.zip
+
+# CMake / editor
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_deps
+.ninja_log
+.vscode/
+.idea/
+
+# Internal notes (kept out of the published repository)
+docs/research.md
+docs/SDK-HANDOFF.md
+docs/screenshot-live.png
+docs/cover-sample.jpg
+
+# OS
+Thumbs.db
+desktop.ini

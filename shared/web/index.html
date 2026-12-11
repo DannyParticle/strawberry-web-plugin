@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Strawberry Web</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3c3.4 0 5.6 2 6.6 4.6l-3 1.2C18.9 7.2 17.7 6 16 6s-2.9 1.2-3.6 2.8l-3-1.2C10.4 5 12.6 3 16 3Z" fill="currentColor"/>
+      <path d="M16 8c5.5 0 9.8 3.6 9.8 8.2 0 4.1-3 7.4-7 8.9l-2.8 4-2.8-4c-4-1.5-7-4.8-7-8.9C6.2 11.6 10.5 8 16 8Z" fill="currentColor" opacity=".92"/>
+      <circle cx="12.4" cy="15.2" r="1.25" fill="#1a1013"/><circle cx="19.6" cy="15.2" r="1.25" fill="#1a1013"/>
+    </svg>
+    <span class="brand-name">Strawberry <em>Web</em></span>
+    <span class="badge">DEMO</span>
+  </div>
+  <div class="topbar-right">
+    <span class="status" id="status"><i class="dot"></i><span id="status-text">连接中…</span></span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="card player" aria-label="正在播放">
+
+    <div class="cover-wrap">
+      <img id="cover" class="cover" alt="" width="480" height="480">
+      <div class="cover-glow" aria-hidden="true"></div>
+    </div>
+
+    <div class="meta">
+      <h1 id="title" class="title">未在播放</h1>
+      <p id="artist" class="artist">—</p>
+      <p id="album" class="album"></p>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress" id="progress" role="slider" tabindex="0"
+           aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-knob" id="progress-knob"></div>
+        </div>
+      </div>
+      <div class="times"><span id="time-current">0:00</span><span id="time-total">0:00</span></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn icon" id="btn-prev" title="上一首 (P)" aria-label="上一首">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14l-9-7z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn play" id="btn-play" title="播放 / 暂停 (空格)" aria-label="播放或暂停">
+        <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+      </button>
+      <button class="btn icon" id="btn-next" title="下一首 (N)" aria-label="下一首">
+        <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l9-7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <div class="volume-row">
+      <button class="btn icon small" id="btn-mute" title="静音 (M)" aria-label="静音">
+        <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <svg class="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <div class="volume" id="volume" role="slider" tabindex="0" aria-label="音量" aria-valuemin="0" aria-valuemax="100">
+        <div class="volume-track"><div class="volume-fill" id="volume-fill"></div>
+          <div class="volume-knob" id="volume-knob"></div>
+        </div>
+      </div>
+      <span class="volume-value" id="volume-value">62</span>
+    </div>
+
+    <p class="hint">本地 Web 控制 · 仅监听 127.0.0.1</p>
+  </section>
+
+  <section class="card queue-card" aria-label="播放队列">
+    <div class="queue-head">
+      <h2>播放队列 <span class="queue-count" id="queue-count"></span></h2>
+      <span class="queue-now" id="queue-now"></span>
+    </div>
+    <ol class="queue" id="queue" start="1"></ol>
+    <p class="empty" id="queue-empty" hidden>队列为空</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
